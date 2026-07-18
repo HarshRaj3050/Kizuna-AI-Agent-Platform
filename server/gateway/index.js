@@ -3,6 +3,9 @@ import dotenv from 'dotenv'
 import proxy from 'express-http-proxy'
 import cors from 'cors'
 import cookieParser from 'cookie-parser'
+import { getCurrentUser } from "./controllers/user.controller.js";
+import protect from "./middleware/auth.middleware.js";
+import { proxWithHeader } from "./utils/proxyWithHeader.js";
 
 dotenv.config();
 
@@ -16,7 +19,13 @@ app.use(cors({
 
 app.use(cookieParser())
 
-app.use('/auth', proxy(process.env.AUTH_SERVICE))
+app.use('/api/auth', proxy(process.env.AUTH_SERVICE))
+
+app.get('/api/me', protect, getCurrentUser)
+
+app.use('/api/chat', protect, proxWithHeader(process.env.CHAT_SERVICE))
+
+app.use('/api/agent', protect, proxy(process.env.AGENT_SERVICE))
 
 app.get('/', (req, res)=>{
     res.json({message: "hello from gateway"})
