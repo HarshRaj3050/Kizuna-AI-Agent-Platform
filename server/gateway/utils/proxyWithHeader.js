@@ -6,6 +6,7 @@ export const proxWithHeader = (serviceUrl) =>{
             if(srcReq) {
                 proxyReqOpts.headers["x-user-id"] = srcReq.user.userId
             }
+            return proxyReqOpts
         }
     })
 }

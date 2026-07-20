@@ -9,9 +9,9 @@ export const createConversation = async (req, res)=>{
             userId: userId
         })
         
-        return res.statue(200).json(conversation)
+        return res.status(200).json(conversation)
     }catch(error){
-        return res.statue(500).json({
+        return res.status(500).json({
             message: `create conversation error: ${error}`
         })
     }
@@ -26,9 +26,9 @@ export const getConversations = async (req, res)=>{
             userId: userId
         }).sort({updatedAt: -1})
         
-        return res.statue(200).json(conversations)
+        return res.status(200).json(conversations)
     }catch(error){
-        return res.statue(500).json({
+        return res.status(500).json({
             message: `get conversations error: ${error}`
         })
     }
@@ -42,9 +42,9 @@ export const updateConversation = async (req, res)=>{
             title
         })
         
-        return res.statue(200).json(conversations)
+        return res.status(200).json(conversations)
     }catch(error){
-        return res.statue(500).json({
+        return res.status(500).json({
             message: `update conversations error: ${error}`
         })
     }
@@ -62,7 +62,7 @@ export const saveMessage = async (req, res)=>{
 
         return res.status(200).json(message)
     }catch(error){
-        return res.statue(500).json({
+        return res.status(500).json({
             message: `save message error: ${error}`
         })
     }
@@ -77,7 +77,7 @@ export const getMessage = async (req, res)=>{
 
         return res.status(200).json(messages)
     }catch(error){
-        return res.statue(500).json({
+        return res.status(500).json({
             message: `get messages error: ${error}`
         })
     }

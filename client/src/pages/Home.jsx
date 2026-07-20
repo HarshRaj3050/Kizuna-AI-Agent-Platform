@@ -6,14 +6,20 @@ import { FcGoogle } from "react-icons/fc";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "../redux/userSlice";
 
+import { AppSidebar } from "@/components/app-sidebar";
+import { SiteHeader } from "@/components/site-header";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import CharArea from "@/components/ChatArea";
+
+
 function Home() {
   const { userData } = useSelector((state) => state.user);
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
 
   const handleLogin = async (token) => {
     try {
       const { data } = await api.post("/api/auth/login", { token });
-      dispatch(setUserData(data))
+      dispatch(setUserData(data));
     } catch (error) {
       console.log("client side handleLogin error: " + error);
     }
@@ -34,6 +40,27 @@ function Home() {
   return (
     <>
       <div className="w-dvw h-dvh bg-[#0d0f14] text-white overflow-hidden">
+        <SidebarProvider
+          style={{
+            "--sidebar-width": "calc(var(--spacing) * 72)",
+            "--header-height": "calc(var(--spacing) * 12)",
+          }}
+        >
+          <AppSidebar variant="inset" />
+          <SidebarInset>
+            <SiteHeader />
+            <div className="flex flex-1 flex-col">
+              <div className="@container/main flex flex-1 flex-col gap-2">
+                <div className="flex flex-col gap-4 py-4 px-4 md:gap-6 md:py-6 md:px-6">
+
+                  <CharArea />
+
+                </div>
+              </div>
+            </div>
+          </SidebarInset>
+        </SidebarProvider>
+
         {!userData && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur">
             <div className="w-85 bg-[#13151c] border border-white/8 rounded-2xl p-7 flex flex-col gap-5">
