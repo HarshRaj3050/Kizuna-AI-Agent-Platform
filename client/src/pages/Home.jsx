@@ -9,7 +9,7 @@ import { setUserData } from "../redux/userSlice";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import CharArea from "@/components/ChatArea";
+import ChatArea from "@/components/ChatArea";
 
 
 function Home() {
@@ -51,9 +51,9 @@ function Home() {
             <SiteHeader />
             <div className="flex flex-1 flex-col">
               <div className="@container/main flex flex-1 flex-col gap-2">
-                <div className="flex flex-col gap-4 py-4 px-4 md:gap-6 md:py-6 md:px-6">
+                <div className="flex h-full flex-col gap-4 pt-2 px-4 md:gap-6 md:pt-4 md:px-6">
 
-                  <CharArea />
+                  <ChatArea />
 
                 </div>
               </div>
