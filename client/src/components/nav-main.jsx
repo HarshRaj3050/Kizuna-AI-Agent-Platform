@@ -6,9 +6,9 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { createConversation } from "../features/createConversation";
+
 import { CirclePlusIcon, MailIcon } from "lucide-react"
-import { addCoversation } from "@/redux/conversationSlice";
+import { setSelectConversation } from "@/redux/conversationSlice";
 
 import { useDispatch } from "react-redux";
 
@@ -18,18 +18,13 @@ export function NavMain({
 
   const dispatch = useDispatch()
 
-  const handleCreateConversation = async ()=>{
-    const data = await createConversation()
-    dispatch(addCoversation(data))
-  }
-
   return (
     <SidebarGroup>
       <SidebarGroupContent className="flex flex-col gap-2">
         <SidebarMenu>
           <SidebarMenuItem className="flex items-center gap-2">
             <SidebarMenuButton 
-              onClick={handleCreateConversation}
+              onClick={()=>dispatch(setSelectConversation(null))}
               tooltip="New Chat"
               className="min-w-8 bg-primary text-primary-foreground duration-200 ease-linear hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground">
               <CirclePlusIcon />

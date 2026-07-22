@@ -1,6 +1,5 @@
 import getMessages from "@/features/getMessages";
-import { setSelectConversation } from "@/redux/conversationSlice";
-import { setMessages } from "@/redux/messagesSlice";
+import { setMessages, addMessage } from "@/redux/messagesSlice";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import MessageList from "./MessageList";
@@ -10,6 +9,9 @@ import { FaArrowUp } from "react-icons/fa6";
 import { useState } from "react";
 import TextareaAutosize from "react-textarea-autosize";
 import sendMessage from "@/features/sendMessage";
+import { createConversation } from "@/features/createConversation";
+import { addCoversation, setConversationTitle, setSelectConversation } from "@/redux/conversationSlice";
+import { updateConversation } from "@/features/updateConversation";
 
 const ChatArea = () => {
   const { selectedConversation } = useSelector((state) => state.conversation);
@@ -18,9 +20,11 @@ const ChatArea = () => {
 
   useEffect(() => {
     const getMesg = async () => {
-      if (setSelectConversation) {
-        const data = await getMessages(selectedConversation?._id);
-        dispatch(setMessages(data));
+      if (selectedConversation?._id) {
+        const data = await getMessages(selectedConversation._id);
+        dispatch(setMessages(Array.isArray(data) ? data : []));
+      } else {
+        dispatch(setMessages([]));
       }
     };
     getMesg();
@@ -29,19 +33,37 @@ const ChatArea = () => {
   const [value, setValue] = useState("");
 
 
-  const handleSendMessage = async ()=>{
+  const handleSendMessage = async () => {
+    let conversation = await selectedConversation
+    if(!conversation){
+      const conv = await createConversation()
+      dispatch(setSelectConversation(conv))
+      dispatch(addCoversation(conv))
+      conversation = conv
+    }
+
+    if(conversation.title=="New Chat"){
+      await updateConversation({id: conversation?._id, title: value.trim()})
+      dispatch(setConversationTitle({conversationId: conversation?._id, title: value.trim()}))
+    }
+
     const payload = {
       prompt: value,
-      conversationId: selectedConversation?._id
+      conversationId: conversation?._id,
+    };
+
+    dispatch(addMessage({ role: "user", content: value }));
+    setValue("");
+    const data = await sendMessage(payload);
+    if (data) {
+      dispatch(addMessage({ role: "assistant", content: data }));
     }
-    setValue("")
-    const data = await sendMessage(payload)
-    console.log(data)
-  }
+    console.log(data);
+  };
 
   return (
-    <div className="h-full flex flex-col">
-      <div className="h-[88%]">
+    <div className="h-dvh flex flex-col">
+      <div className="h-[79%] overflow-hidden">
         <MessageList />
       </div>
       <div className="h-[12%]  relative">
@@ -63,8 +85,10 @@ const ChatArea = () => {
               />
             </div>
 
-            <button className="mb-2 bg-[#fafafa] text-black p-2 rounded-3xl"
-                    onClick={handleSendMessage}>
+            <button
+              className="mb-2 bg-[#fafafa] text-black p-2 rounded-3xl"
+              onClick={handleSendMessage}
+            >
               <FaArrowUp />
             </button>
           </div>
