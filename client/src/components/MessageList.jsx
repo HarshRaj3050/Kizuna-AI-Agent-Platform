@@ -25,7 +25,7 @@ const MessageList = () => {
         <div className="max-w-3xl lg:min-w-3xl">
           {messages.map((mes, i) => (
             <div key={i} className="">
-              <MessageBubble role={mes?.role} content={mes?.content} />
+              <MessageBubble role={mes?.role} content={mes?.content} images={mes?.images || []}/>
             </div>
           ))}
         </div>

@@ -56,7 +56,7 @@ const ChatArea = () => {
     setValue("");
     const data = await sendMessage(payload);
     if (data) {
-      dispatch(addMessage({ role: "assistant", content: data }));
+      dispatch(addMessage({ role: "assistant", content: data.answer, images: data.images }));
     }
     console.log(data);
   };

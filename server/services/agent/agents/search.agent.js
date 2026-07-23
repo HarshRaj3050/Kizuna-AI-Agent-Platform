@@ -1,4 +1,23 @@
+import { searchTool } from "../config/tavily.js";
 
-export const searchAgent = async (params) => {
+export const searchAgent = async (state) => {
+    try{
+        const result = await searchTool.invoke({
+            query: state.prompt
+        })
+        
+        return {
+            ...state,
+            searchResults: result,
+            images: result.images
+        }
 
+    }catch(error){
+        console.log("server search agent error: " + error)
+        return {
+            ...state,
+            searchResults: [],
+            images: []
+        }
+    }
 }
